@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preoperacionales</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body class="fullHeight">
+    <header>
+      <div class="date-timer">
+        <p>Fecha y Hora del Reporte</p>
+        <div class="date-timer-div">
+          <svg
+            class="svg-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 512 512"
+          >
+            <!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+            <path
+              fill="#ffffff"
+              d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"
+            />
+          </svg>
+          <div id="date_timer">30/07/2024 - 16:03</div>
+        </div>
+      </div>
+      <h1 class="tittle">PREOPERACIONALES DIAROS</h1>
+      <div class="icon-inmel">
+        <img src="./img/inmel-icono.png" alt="" />
+      </div>
+    </header>
+    <section>
+      <!--CABECERA-->
+      <div class="header-body">
+        <!--CAMINANTE-->
+        <div class="card" onclick="filterHabilitadoCard('00 - Habilitación Caminante')">
+          <div class="card-body" >
+            <div class="card-body-conten">
+              <div>
+                <p class="text-sm text-muted">Caminante</p>
+                <h2 class="fw-normal text-green" id="contadorCaminantes">
+                  000/000
+                </h2>
+              </div>
+              <div class="">
+                <img src="./img/person-running.svg" alt="" />
+              </div>
+            </div>
+          </div>
+          <div class="card-footer background-green">
+            <p class="text-green" id="porcenCaminante">0% Completado</p>
+          </div>
+        </div>
+        <!--MOTO-->
+        <div class="card" onclick="filterHabilitadoCard('02 - Habilitación Motos (Diario)')">
+          <div class="card-body">
+            <div class="card-body-conten">
+              <div>
+                <p class="text-sm text-muted">Moto</p>
+                <h2 class="fw-normal text-blue" id="contadorMotos">000/000</h2>
+              </div>
+              <div class="">
+                <img src="./img/motorcycle.svg" alt="" />
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <p class="text-blue" id="porcenMotos">0% Completado</p>
+          </div>
+        </div>
+        <!--CARRO-->
+        <div class="card" onclick="filterHabilitadoCard('03 - Habilitación Carros (Diario)')">
+          <div class="card-body">
+            <div class="card-body-conten">
+              <div>
+                <p class="text-sm text-muted">Carro</p>
+                <h2 class="fw-normal text-violet" id="contadorCarros">
+                  000/000
+                </h2>
+              </div>
+              <div class="">
+                <img src="./img/car.svg" alt="" />
+              </div>
+            </div>
+          </div>
+          <div class="card-footer background-violet">
+            <p class="text-violet" id="porcenCarros">0% Completado</p>
+          </div>
+        </div>
+        <!--TOTAL-->
+        <div class="card">
+          <div class="card-body">
+            <div class="card-body-conten">
+              <div>
+                <p class="text-sm text-muted">Total</p>
+                <h2 class="fw-normal text-red" id="contadorTotal">000/000</h2>
+              </div>
+              <div class="">
+                <img src="./img/chart-simple.svg" alt="" />
+              </div>
+            </div>
+          </div>
+          <div class="card-footer background-red">
+            <p class="text-red" id="totalPorcentaje">0% Completado</p>
+          </div>
+        </div>
+      </div>
+      <div class="body-body">
+        <div class="body-table">
+          <div>
+            <div class="header-tittle-table">
+              <p class="caption">
+                PENDIENTES:
+                <span id="cantPendiente" class="cant-pendientes"></span>
+              </p>
+              
+              <div class="search">
+
+                <!-- btn para la carga de las habilitaciones diarias -->
+                <button id="uploadButton" class="btn-upload">
+                  <img src="./img/submit.png" alt="">
+              </button>
+              <input type="file" id="fileInput" style="display: none;">
+
+              <!-- btn para la carga del las habilitaciones mensuales o masiva -->
+
+              <button id="DownloadButton" class="btn-upload">
+                 <img src="./img/cloud-folder.png" alt="">
+              </button>
+              <input type="file" id="fileInputDownload" style="display: none;">
+
+             <!-- btn para la carga del las habilitaciones mensuales o masivo -->
+             <button id="DownloadDbButton" class="btn-upload">
+              <img src="./img/database.png" alt="">
+           </button>
+
+             
+            <!-- btn para la descarga de la informacion listada en el container -->
+                <button class="btn-download" id="btn-excelDowload">
+                    <img src="./img/download.png" alt="">
+              </button>
+
+           <form id="formFechas" class="container-filtros">
+              
+              <div class="container-filtro-calendario">
+                <p class="title-fechas">Desde:</p>
+                <input type="date" id="fechaDesde" name="fechaDesde" />
+              </div>
+           
+              
+              <div class="container-filtro-calendario">
+                <p class="title-fechas">Hasta:</p>
+                <input type="date" id="fechaHasta" name="fechaHasta" />
+              </div>
+              
+              <button type="button" id="btnEnviarFechas" class="btn-enviar-fechas">
+                <img src="./img/reclutamiento.png" alt="">
+              </button>
+            </form>
+            
+            <!-- Fuera del formulario -->
+            <!-- <div class="container-filtro-area">
+              <p class="titulo-area">Filtro:</p>
+              <select name="" id="cmb_filtro" class="">
+                <option value="0">Seleccione</option>
+                <option value="Area">Area</option>
+              </select>
+            </div>
+  
+  <div id="tipo_filtro" class="tipo-filtro"></div> -->
+
+  <!-- Agregar botón para abrir modal de personal -->
+  <button id="btnGestionPersonal" class="btn-upload">
+    <img src="./img/personal.png" alt="Gestión de Personal">
+  </button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="body-table-conten">
+              <table class="table" id="ordersDatatable">
+                <!--TABLA PREOPERACIONALES PENDIENTES-->
+                <thead>
+                  <tr>
+                    <th data-sortable="" style="width: 10%">Documento</th>
+                    <th data-sortable="" style="width: 35%">Nombre</th>
+                    <th data-sortable="" style="width: 15%">Regional</th>
+                    <th data-sortable="" style="width: 20%">Area</th>
+                    <th data-sortable="" style="width: 30%">Inconveniente</th>
+                    <th data-sortable="" style="width: 30%">Fecha</th>
+                    <th data-sortable="" style="width: 15%">cod</th>
+                    
+                    <!-- <th data-sortable="" style="width: 30%">Acción</th>  -->
+                  </tr>
+                </thead>
+                <tbody id="tablaPreoperacionales">
+                  <!--lista preoperacionales pendientes-->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        
+        <div class="barright">
+          <!--BARRA LATERAL DERECHA REGIONALES-->
+          <div class="barright-conten">
+            <div class="card-regional">
+              <div class="card-regional-conten"  onclick="filtrarRegional('CUCUTA')">
+                  Cúcuta
+                </span>
+                <span id="cantidadRC" class="cant-p-regional"></span>
+                <span id="porcenRC" class="porcen-regional"></span>
+              </div>
+            </div>
+            <div class="card-regional" name="PAMPLONA"  onclick="filtrarRegional('PAMPLONA')">
+              <div class="card-regional-conten">
+                <span class="cant-p-regional Reg">
+                  Pamplona
+                </span>
+                <span id="cantidadRP" class="cant-p-regional"></span>
+                <span id="porcenRP" class="porcen-regional"></span>
+              </div>
+            </div>
+            <div class="card-regional" name="OCAÑA" onclick="filtrarRegional('OCAÑA')">
+              <div class="card-regional-conten">
+                <span class="cant-p-regional Reg">
+                  Ocaña
+                </span>
+                <span id="cantidadRO" class="cant-p-regional"></span>
+                <span id="porcenRO" class="porcen-regional"></span>
+              </div>
+            </div>
+            <div class="card-regional" name="TIBU" onclick="filtrarRegional('TIBU')">
+              <div class="card-regional-conten">
+                <span class="cant-p-regional Reg">
+                  Tibú
+                </span>
+                <span id="cantidadRT" class="cant-p-regional"></span>
+                <span id="porcenRT" class="porcen-regional"></span>
+              </div>
+            </div>
+            <div
+              class="card-regional"
+              name="TIBU-PUEBLOS" onclick="filtrarRegional('TIBU-PUEBLOS')">
+              <div class="card-regional-conten">
+                <span class="cant-p-regional Reg">
+                  Tibú-Pueblos
+                </span>
+                
+                <span id="cantidadRTP" class="cant-p-regional"></span>
+                <span id="porcenRTP" class="porcen-regional"></span>
+              </div>
+            </div>
+            <div class="card-regional" name="AGUACHICA" onclick="filtrarRegional('AGUACHICA')">
+              <div class="card-regional-conten">
+                <span class="cant-p-regional Reg">
+                  Aguachica
+                </span>
+                <span id="cantidadRA" class="cant-p-regional"></span>
+                <span id="porcenRA" class="porcen-regional"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- Modal -->
+<div id="myModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Editar Registro</h2>
+    <div class="containerfoto" id="containerfoto"></div>
+    <!-- Cambiado de textarea a div editable -->
+    <div id="modalTextArea" contenteditable="true" style="min-height: 80px; border: 1px solid #ccc; padding: 5px;"></div>
+    <select id="modalSelect">
+      <option value="ACT">Activo</option>
+      <option value="PTE">Inconveniente Temis, Pte por descargar</option>     
+      <option value="INP">Inoperativo</option>
+    </select>
+    <button id="modalSaveButton">Guardar</button>
+  </div>
+</div>
+
+<!-- Modal CRUD Personal -->
+<div id="modalPersonal" class="modal">
+  <div class="modal-content">
+    <span class="close-personal">&times;</span>
+    <h2>Gestión de Personal</h2>
+    
+    <!-- Indicador de carga -->
+    <div id="loadingIndicator" class="loading-container">
+      <div class="spinner"></div>
+      <p>Procesando...</p>
+    </div>
+    
+    <div class="search-container">
+      <input type="text" id="cedulaSearch" placeholder="Buscar por cédula">
+      <button id="btnBuscar"><img src="./img/reclutamiento.png" alt=""></button>
+    </div>
+    
+    <form id="formPersonal">
+      <div class="form-group">
+        <label for="cedula">Cédula:</label>
+        <input type="number" id="cedula" name="cedula" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="nombres">Nombres:</label>
+        <input type="text" id="nombres" name="nombres" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="area">Área:</label>
+        <select id="area" name="area" required>
+          <option value="">Seleccione una opción</option>
+          <option value="SCR">SCR</option>
+          <option value="FACTURACION">FACTURACION</option>
+          <option value="ADMINISTRATIVO">ADMINISTRATIVO</option>
+          <option value="CGO">CGO</option>
+          <option value="DRASTICOS">DRASTICOS</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="estado">Estado:</label>
+        <select id="estado" name="estado" required>
+          <option value="Activo">Activo</option>
+          <option value="Inoperativo">Inoperativo</option>
+          <option value="Inconveniente Temis, Pte por descargar">Inconveniente Temis, Pte por descargar</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="sede">Sede:</label>
+        <select id="sede" name="sede" required>
+          <option value="">Seleccione una opción</option>
+          <option value="CUCUTA">CUCUTA</option>
+          <option value="PAMPLONA">PAMPLONA</option>
+          <option value="OCAÑA">OCAÑA</option>
+          <option value="TIBU">TIBU</option>
+          <option value="TIBU-PUEBLOS">TIBU-PUEBLOS</option>
+          <option value="AGUACHICA">AGUACHICA</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="cargo">Cargo:</label>
+        <select id="cargo" name="cargo" required>
+          <option value="">Seleccione una opción</option>
+          <option value="OPERATIVO 1">OPERATIVO 1</option>
+          <option value="OPERATIVO 2">OPERATIVO 2</option>
+          <option value="TECNÓLOGO">TECNÓLOGO</option>
+          <option value="OPERATIVO 3">OPERATIVO 3</option>
+          <option value="TECNÓLOGO CGO">TECNÓLOGO CGO</option>
+          <option value="TECNÓLOGO SYSO I">TECNÓLOGO SYSO I</option>
+          <option value="AUXILIAR ADMINISTRATIVO">AUXILIAR ADMINISTRATIVO</option>
+          <option value="GESTOR DE INFORMACIÓN">GESTOR DE INFORMACIÓN</option>
+          <option value="SERVICIOS GENERALES">SERVICIOS GENERALES</option>
+          <option value="PROFESIONAL">PROFESIONAL</option>
+          <option value="PROFESIONAL SYSO">PROFESIONAL SYSO</option>
+          <option value="OPERATIVO">OPERATIVO</option>
+          <option value="PROFESIONAL 3">PROFESIONAL 3</option>
+          <option value="OPERATIVO 1 AUX">OPERATIVO 1 AUX</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="estadoOperario">Estado Operario:</label>
+        <input type="text" id="estadoOperario" name="estadoOperario" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="fechaHabilitacion">Fecha Habilitación:</label>
+        <input type="date" id="fechaHabilitacion" name="fechaHabilitacion" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="habilitado">Habilitado:</label>
+        <select id="habilitado" name="habilitado" required>
+          <option value="">Seleccione una opción</option>
+          <option value="true">Sí</option>
+          <option value="false">No</option>
+        </select>
+      </div>
+      
+      <div class="button-group">
+        <button type="button" id="btnGuardar">Guardar</button>
+        <button type="button" id="btnActualizar">Actualizar</button>
+        <button type="button" id="btnEliminar">Eliminar</button>
+        <button type="button" id="btnLimpiar">Limpiar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+    <footer>© Desarrollado por CGO 2025 - Consorcio CI ININ</footer>
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+    <script src="https://unpkg.com/read-excel-file@5.x/bundle/read-excel-file.min.js"></script>
+    <!--ARCHIVOS PRA GENERAR EXCEL-->
+    <script src="https://unpkg.com/xlsx@0.17.1/dist/xlsx.full.min.js"></script>
+    <script src="https://unpkg.com/file-saverjs@latest/FileSaver.min.js"></script>
+    <script src="https://unpkg.com/tableexport@latest/dist/js/tableexport.min.js"></script>
+    <script src="js/personal.js"></script>
+  </body>
+</html>
